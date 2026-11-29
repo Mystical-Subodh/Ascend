@@ -97,6 +97,8 @@ npm install
    copy .env.example .env      # Windows cmd
    ```
 
+   `DATABASE_URL=file:./dev.db` is prefilled in `.env.example`, so `npm run db:push` works immediately after copying.
+
    Typical keys: `DATABASE_URL`, `LLM_PROVIDER`, `LLM_MODEL`, and one matching provider key from the disclosure table.
 
 2. **Never commit `.env`.** Confirm `.gitignore` contains at least:
