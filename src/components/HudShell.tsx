@@ -106,14 +106,14 @@ export function HudShell({ children }: { children: React.ReactNode }) {
                 ASCEND
               </span>
               <span className="mt-1 font-mono text-[9px] uppercase tracking-[0.3em] text-slate-400">
-                Solo leveling system
+                Adaptive Career System
               </span>
             </span>
           </Link>
 
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="hud-label mr-1 hidden xl:inline">Demo link</span>
+              <span className="hud-label mr-1 hidden xl:inline">Profiles</span>
               {demoPersonas.map((persona) => {
                 const personaKey = persona.personaKey ?? persona.id;
                 const active = profile?.personaKey === personaKey;
