@@ -79,6 +79,7 @@ export interface PlacementEvidence {
   certificatePoints?: number;
   completedProjects?: number;
   completedCourses?: number;
+  verifiedSkillScores?: number[];
 }
 
 /** Starting XP, level and rank before any gameplay begins. */

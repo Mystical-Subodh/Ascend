@@ -252,11 +252,19 @@ export function initialPlacement(evidence: PlacementEvidence): PlacementResult {
   const average = scores.length
     ? scores.reduce((sum, value) => sum + value, 0) / scores.length
     : 0;
+  const verifiedScores = (evidence.verifiedSkillScores ?? []).map((score) =>
+    clamp(score, 0, 100),
+  );
+  const verifiedSkillBonus = verifiedScores.reduce((sum, score) => sum + score, 0);
+  const breadthBonus =
+    verifiedScores.length >= 6 ? 650 : verifiedScores.length >= 3 ? 300 : 0;
   const placementXp = Math.round(
     average * 4 +
       clamp(evidence.certificatePoints ?? 0, 0, CERTIFICATE_EVIDENCE_CAP) * 8 +
       Math.max(0, evidence.completedProjects ?? 0) * 50 +
-      Math.max(0, evidence.completedCourses ?? 0) * 20,
+      Math.max(0, evidence.completedCourses ?? 0) * 20 +
+      verifiedSkillBonus +
+      breadthBonus,
   );
   const level = levelFromXp(placementXp);
   return { placementXp, level, rank: rankFromLevel(level) };

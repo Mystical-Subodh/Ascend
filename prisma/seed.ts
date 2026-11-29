@@ -322,11 +322,15 @@ async function seedPersona(
 
   const answers = buildAnswers(personaId, config.domain);
   const comprehension = computeComprehension(answers);
+  const verifiedSkillScores = skillScores
+    .filter((score) => config.assessmentScores[score.skillId] !== undefined)
+    .map((score) => score.compositeScore);
   const placement = initialPlacement({
     assessmentScores: Object.values(config.assessmentScores),
     certificatePoints: certPoints,
-    completedProjects: 1,
+    completedProjects: 0,
     completedCourses: config.pastCourses.length,
+    verifiedSkillScores,
   });
 
   const interestSplit = splitInterests({
@@ -521,38 +525,6 @@ async function seedPersona(
       details: `Initial placement for ${roleId}`,
       day: "2026-01-01",
     },
-    {
-      eventKey: `assessment:${persona.id}:${config.domain}`,
-      eventType: "assessment",
-      baseXp: Math.round(comprehension.comprehensionRate * 100),
-      details: `Comprehension ${comprehension.comprehensionRate}`,
-      day: "2026-01-05",
-    },
-    ...config.certificates.map((certificate, index) => ({
-      eventKey: `certificate:${persona.id}:${index}`,
-      eventType: "certificate",
-      baseXp: certificate.xpAwarded,
-      details: certificate.title,
-      day: "2026-01-06",
-    })),
-    ...[1, 2, 3, 4].map((index) => ({
-      eventKey: `micro:${persona.id}:${index}`,
-      eventType: "micro-task",
-      baseXp: 100,
-      details: `Daily micro-task ${index}`,
-      day: "2026-01-07",
-    })),
-    ...(miniProject
-      ? [
-          {
-            eventKey: `project:${persona.id}:${miniProject.projectId ?? "none"}`,
-            eventType: "project",
-            baseXp: miniProject.xpReward,
-            details: miniProject.title,
-            day: "2026-01-08",
-          },
-        ]
-      : []),
   ];
   const cappedEvents = applyDailyMicroTaskCap(filterNewXpEvents([], events));
   await prisma.xpEvent.createMany({
@@ -597,7 +569,7 @@ async function seedPersona(
     streakDays: config.streakDays,
     comprehensionRate: comprehension.comprehensionRate,
     certificateCount: config.certificates.length,
-    completedProjects: miniProject ? 1 : 0,
+    completedProjects: 0,
     rolesEvaluated: persona.suggestedRoleIds.length,
     holisticScore,
   });
