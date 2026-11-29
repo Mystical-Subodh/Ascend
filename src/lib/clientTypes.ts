@@ -39,6 +39,8 @@ export interface HealthResponse {
 export interface CompleteQuestResponse {
   completion: ClientQuestCompletionResult;
   progress: ClientHydratedProfile["progress"] | undefined;
+  profile: ClientHydratedProfile;
+  userId: string;
 }
 
 export interface UpdatePreferencesResponse {
