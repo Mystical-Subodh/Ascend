@@ -118,6 +118,18 @@ function makeToast(
   };
 }
 
+const ACTIVE_USER_STORAGE_KEY = "ascend_active_user_id";
+
+class HttpError extends Error {
+  readonly status: number;
+
+  constructor(status: number, message: string) {
+    super(message);
+    this.name = "HttpError";
+    this.status = status;
+  }
+}
+
 async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
   const response = await fetch(url, {
     cache: "no-store",
@@ -131,7 +143,10 @@ async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
     | (T & { error?: string })
     | null;
   if (!response.ok) {
-    throw new Error(payload?.error ?? `ASCEND core returned ${response.status}`);
+    throw new HttpError(
+      response.status,
+      payload?.error ?? `ASCEND core returned ${response.status}`,
+    );
   }
   if (!payload) {
     throw new Error("ASCEND core returned an empty response");
@@ -141,6 +156,46 @@ async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
 
 function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : "Unknown system error";
+}
+
+function readStoredUserId(): string | null {
+  if (typeof window === "undefined") return null;
+  try {
+    return window.localStorage.getItem(ACTIVE_USER_STORAGE_KEY)?.trim() || null;
+  } catch {
+    return null;
+  }
+}
+
+function persistActiveUserId(userId: string | null): void {
+  if (typeof window === "undefined") return;
+  try {
+    if (userId) {
+      window.localStorage.setItem(ACTIVE_USER_STORAGE_KEY, userId);
+    } else {
+      window.localStorage.removeItem(ACTIVE_USER_STORAGE_KEY);
+    }
+  } catch {
+    return;
+  }
+}
+
+function isNotFound(error: unknown): boolean {
+  return error instanceof HttpError && error.status === 404;
+}
+
+async function loadInitialProfile(): Promise<ProfileResponse> {
+  const storedUserId = readStoredUserId();
+  if (!storedUserId) return requestJson<ProfileResponse>("/api/profile");
+  try {
+    return await requestJson<ProfileResponse>(
+      `/api/profile?userId=${encodeURIComponent(storedUserId)}`,
+    );
+  } catch (error) {
+    if (!isNotFound(error)) throw error;
+    persistActiveUserId(null);
+    return requestJson<ProfileResponse>("/api/profile");
+  }
 }
 
 export const useHudStore = create<HudState>((set, get) => ({
@@ -166,12 +221,13 @@ export const useHudStore = create<HudState>((set, get) => ({
       loading: { ...state.loading, initialize: true },
     }));
     try {
-      const [health, profilePayload] = await Promise.all([
-        requestJson<HealthResponse>("/api/health").catch(() => null),
-        requestJson<ProfileResponse>("/api/profile"),
-      ]);
+      const healthPromise = requestJson<HealthResponse>("/api/health").catch(() => null);
+      const profilePayload = await loadInitialProfile();
+      const health = await healthPromise;
+      const activeUserId = profilePayload.profile.profile.id;
+      persistActiveUserId(activeUserId);
       set((state) => ({
-        activeUserId: profilePayload.profile.profile.id,
+        activeUserId,
         aiStatus: health?.ai ?? null,
         demoPersonas: profilePayload.demoPersonas,
         hydratedProfile: profilePayload.profile,
@@ -202,8 +258,10 @@ export const useHudStore = create<HudState>((set, get) => ({
         `/api/profile?personaKey=${encodeURIComponent(personaKey)}`,
       );
       const next = payload.profile;
+      const activeUserId = next.profile.id;
+      persistActiveUserId(activeUserId);
       set((state) => ({
-        activeUserId: next.profile.id,
+        activeUserId,
         demoPersonas: payload.demoPersonas,
         hydratedProfile: next,
         activeMotivationToast: makeToast(next, "info", {
@@ -238,9 +296,11 @@ export const useHudStore = create<HudState>((set, get) => ({
       );
       const previous = get().hydratedProfile;
       const next = payload.profile;
+      const activeUserId = next.profile.id;
+      persistActiveUserId(activeUserId);
       const banner = detectLevelUp(previous, next, "Diagnostic sync");
       set((state) => ({
-        activeUserId: next.profile.id,
+        activeUserId,
         demoPersonas: payload.demoPersonas,
         hydratedProfile: next,
         levelUpBanner: banner ?? state.levelUpBanner,

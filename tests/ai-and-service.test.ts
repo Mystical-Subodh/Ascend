@@ -228,8 +228,9 @@ describe("onboarding flow", () => {
     );
     expect(discovery.career.discovery?.mode).toBe("not-sure");
     expect(discovery.career.discovery?.tracks).toHaveLength(3);
-    expect(discovery.career.targetRoleId).toBeNull();
-    expect(discovery.radar.targetRole).toBeNull();
+    // A target role may be auto-suggested for routing, but discovery state remains explicit.
+    expect(discovery.career.primaryRoleId).toBeTruthy();
+    expect(discovery.radar.targetRole).not.toBeNull();
   });
 });
 

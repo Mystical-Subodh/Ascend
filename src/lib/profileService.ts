@@ -114,7 +114,7 @@ const DEMO_BOOTSTRAP_CONFIGS: Record<string, DemoBootstrapConfig> = {
     assessmentScores: { python: 66, "machine-learning": 40 },
     pastCourses: [
       { title: "Grade 8 Drawing & Art", category: "Arts", stageLabel: "School", yearTaken: 2018, notes: "Strong visual ability" },
-      { title: "Post-10th C Programming", category: "Programming", stageLabel: "School", yearTaken: 2020, notes: "Introductory procedural code" },
+      { title: "C course", category: "Programming", stageLabel: "School", yearTaken: 2020, notes: "Introductory procedural code" },
       { title: "Typing Practice", category: "Productivity", stageLabel: "School", yearTaken: 2020, notes: "Keyboard fluency" },
     ],
     certificates: [
@@ -593,7 +593,7 @@ function hydrate(relations: ProfileRelations): HydratedProfile {
     )
     .sort((left, right) => right.weightedScore - left.weightedScore || left.roleId.localeCompare(right.roleId));
   const primaryRoleId = latestRoadmap?.targetRoleId ?? matches[0]?.roleId ?? null;
-  const targetRoleId = discovery ? null : primaryRoleId;
+  const targetRoleId = primaryRoleId; // keep a role vector even in discovery mode
   const role = targetRoleId ? getRoleById(targetRoleId) : undefined;
   const targetRole = role ? targetRoleRadar(scoreBySkill, role) : null;
   const certPoints = certificateEvidencePoints(
