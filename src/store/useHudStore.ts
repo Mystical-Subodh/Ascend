@@ -343,29 +343,20 @@ export const useHudStore = create<HudState>((set, get) => ({
       const payload = await requestJson<CompleteQuestResponse>("/api/roadmap/task/complete", {
         method: "POST",
         body: JSON.stringify({
-          userId: current.profile.id,
+          ...(current.profile.personaKey
+            ? { personaKey: current.profile.personaKey }
+            : { userId: current.profile.id }),
           roadmapItemId,
         }),
       });
       const completion = payload.completion;
-      const next: ClientHydratedProfile = {
-        ...current,
-        progress: payload.progress ?? current.progress,
-        quests: current.quests.map((quest) =>
-          quest.id === completion.item.id ? completion.item : quest,
-        ),
-        roadmap: current.roadmap
-          ? {
-              ...current.roadmap,
-              items: current.roadmap.items.map((item) =>
-                item.id === completion.item.id ? completion.item : item,
-              ),
-            }
-          : null,
-      };
+      const next: ClientHydratedProfile = payload.profile;
+      const activeUserId = payload.userId ?? next.profile.id;
+      persistActiveUserId(activeUserId);
       const banner = detectLevelUp(current, next, completion.item.title);
       const xp = completion.alreadyCompleted ? 0 : completion.awardedXp;
       set((state) => ({
+        activeUserId,
         hydratedProfile: next,
         levelUpBanner: banner ?? state.levelUpBanner,
         activeMotivationToast: makeToast(next, xp > 0 ? "success" : "info", {

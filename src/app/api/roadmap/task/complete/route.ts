@@ -20,7 +20,13 @@ export async function POST(request: Request) {
     const result = await completeRoadmapQuest(userId, body.roadmapItemId);
     if (!result) throw new ApiHttpError(404, "Quest not found for this profile");
     const hydrated = await getHydratedProfile({ userId });
-    return apiOk({ completion: result, progress: hydrated?.progress });
+    if (!hydrated) throw new ApiHttpError(404, "Profile not found");
+    return apiOk({
+      completion: result,
+      progress: hydrated.progress,
+      profile: hydrated,
+      userId,
+    });
   } catch (error) {
     return apiErrorResponse(error);
   }

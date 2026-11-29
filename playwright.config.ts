@@ -18,10 +18,10 @@ export default defineConfig({
     video: "retain-on-failure",
   },
   webServer: {
-    command: "npm run start -- -p 3099",
+    command: "npm run db:seed && npm run start -- -p 3099",
     url: "http://localhost:3099",
     timeout: 120_000,
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: false,
     env: {
       ...process.env,
       DATABASE_URL: "file:./dev.db",

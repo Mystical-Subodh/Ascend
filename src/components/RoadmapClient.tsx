@@ -45,6 +45,13 @@ function statusChip(status: string | undefined) {
   return "border-rose-400/40 text-rose-200";
 }
 
+function profileLocator(profile: ClientHydratedProfile | null | undefined) {
+  if (!profile) return {};
+  return profile.profile.personaKey
+    ? { personaKey: profile.profile.personaKey }
+    : { userId: profile.profile.id };
+}
+
 export function RoadmapClient() {
   const hydratedProfile = useHudStore((s) => s.hydratedProfile);
   const initialize = useHudStore((s) => s.initialize);
@@ -62,6 +69,7 @@ export function RoadmapClient() {
 
   const profile = localProfile ?? hydratedProfile;
   const userId = profile?.profile.id;
+  const locator = profileLocator(profile);
   const roadmap = profile?.roadmap;
   const quests = useMemo(() => profile?.quests ?? [], [profile?.quests]);
 
@@ -98,9 +106,9 @@ export function RoadmapClient() {
     setBusy("replan");
     setError(null);
     try {
-      const data = await postJson<RoadmapResponse>("/api/roadmap/generate", { userId });
+      const data = await postJson<RoadmapResponse>("/api/roadmap/generate", locator);
       setLocalProfile(data.profile);
-      await refreshProfile({ userId, silent: true });
+      await refreshProfile({ ...locator, silent: true });
     } catch (e) {
       setError(e instanceof Error ? e.message : "Failed to replan roadmap");
     } finally {
@@ -116,10 +124,10 @@ export function RoadmapClient() {
     setError(null);
     try {
       const data = await postJson<ProjectActionResponse>("/api/projects/action", {
-        userId, projectId, action, ...(repoUrl ? { repoUrl } : {}),
+        ...locator, projectId, action, ...(repoUrl ? { repoUrl } : {}),
       });
       setLocalProfile(data.profile);
-      await refreshProfile({ userId, silent: true });
+      await refreshProfile({ ...locator, silent: true });
     } catch (e) {
       setError(e instanceof Error ? e.message : "Project action failed");
     } finally {
@@ -133,9 +141,9 @@ export function RoadmapClient() {
     setError(null);
     try {
       await postJson<HackathonActionResponse>("/api/hackathons/action", {
-        userId, hackathonId, action: "certificate", certificateEarned: true,
+        ...locator, hackathonId, action: "certificate", certificateEarned: true,
       });
-      await refreshProfile({ userId, silent: true });
+      await refreshProfile({ ...locator, silent: true });
     } catch (e) {
       setError(e instanceof Error ? e.message : "Hackathon action failed");
     } finally {
