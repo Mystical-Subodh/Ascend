@@ -1,0 +1,180 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model UserProfile {
+  id                  String    @id @default(cuid())
+  name                String
+  email               String?   @unique
+  educationLevel      String
+  degree              String
+  yearOfStudy         Int
+  careerGoal          String
+  interestsJson       String
+  preferredTrack      String
+  weeklyHours         Int
+  targetWeeks         Int
+  learningStyle       String
+  financialBand       String
+  riskTolerance       String
+  locationPref        String
+  remotePref          Boolean
+  motivationIntensity String
+  notificationsMuted  Boolean   @default(false)
+  level               Int       @default(1)
+  xp                  Int       @default(0)
+  rank                String    @default("E")
+  streakDays          Int       @default(0)
+  comprehensionRate   Float     @default(0)
+  isDemoPersona       Boolean   @default(false)
+  personaKey          String?   @unique
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+}
+
+model PastCourse {
+  id               String @id @default(cuid())
+  userId           String
+  title            String
+  category         String
+  stageLabel       String
+  yearTaken        Int
+  notes            String
+  latentSkillsJson String
+}
+
+model Certificate {
+  id                String   @id @default(cuid())
+  userId            String
+  title             String
+  issuer            String
+  yearEarned        Int
+  url               String
+  credibilityTier   Float
+  credibilityScore  Float
+  skillsJson        String
+  verificationStatus String
+  xpAwarded         Int
+  createdAt         DateTime @default(now())
+}
+
+model UserSkill {
+  id              String    @id @default(cuid())
+  userId          String
+  skillId         String
+  selfRating      Float
+  assessmentScore Float
+  evidenceScore   Float
+  recencyScore    Float
+  compositeScore  Float
+  calibrationGap  Float
+  lastAssessedAt  DateTime?
+
+  @@unique([userId, skillId])
+}
+
+model AssessmentAttempt {
+  id                String   @id @default(cuid())
+  userId            String
+  domain            String
+  difficultyMix     String
+  totalQuestions    Int
+  correctCount      Int
+  avgTimeSec        Float
+  accuracyWeighted  Float
+  comprehensionRate Float
+  answersJson       String
+  createdAt         DateTime @default(now())
+}
+
+model Roadmap {
+  id                  String   @id @default(cuid())
+  userId              String
+  targetRoleId        String
+  secondaryRoleId     String?
+  hobbyTrack          String?
+  freelanceTrack      String?
+  pacingMultiplier    Float
+  feasibilityStatus   String
+  feasibilityNote     String?
+  estimatedHoursNeeded Float
+  availableHoursTotal Float
+  summaryAi           String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
+
+model RoadmapItem {
+  id              String    @id @default(cuid())
+  roadmapId       String
+  kind            String
+  phaseNumber     Int
+  weekStart       Int
+  weekEnd         Int
+  title           String
+  description     String
+  questType       String
+  skillIdsJson    String
+  resourceIdsJson String
+  projectId       String?
+  xpReward        Int
+  completed       Boolean   @default(false)
+  completedAt     DateTime?
+}
+
+model SavedProject {
+  id        String   @id @default(cuid())
+  userId    String
+  projectId String
+  status    String
+  repoUrl   String?
+  notes     String?
+  xpAwarded Int      @default(0)
+  updatedAt DateTime @updatedAt
+}
+
+model SavedHackathon {
+  id                String   @id @default(cuid())
+  userId            String
+  hackathonId       String
+  status            String
+  submissionUrl     String?
+  certificateEarned Boolean  @default(false)
+  updatedAt         DateTime @updatedAt
+}
+
+model XpEvent {
+  id        String   @id @default(cuid())
+  userId    String
+  eventKey  String   @unique
+  eventType String
+  baseXp    Int
+  finalXp   Int
+  details   String
+  createdAt DateTime @default(now())
+}
+
+model UserBadge {
+  id          String   @id @default(cuid())
+  userId      String
+  badgeKey    String
+  title       String
+  description String
+  unlockedAt  DateTime @default(now())
+
+  @@unique([userId, badgeKey])
+}
+
+model MentorMessage {
+  id        String   @id @default(cuid())
+  userId    String
+  role      String
+  content   String
+  metaJson  String
+  createdAt DateTime @default(now())
+}

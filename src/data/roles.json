@@ -1,0 +1,267 @@
+[
+  {
+    "id":"ai-ml-engineer",
+    "name":"AI/ML Engineer",
+    "archetype":"Applied AI Builder",
+    "summary":"Builds, evaluates, and deploys machine learning and LLM-powered systems for real product use cases.",
+    "marketDemand":"High",
+    "salaryBandINR":"8-28 LPA",
+    "hiringRealityNote":"AI roles require RAG pipelines, evals, agents, vector DBs, deployment rather than basic prompt engineering.",
+    "requiredSkills":[
+      {"skillId":"python","weight":0.12,"targetScore":85},
+      {"skillId":"machine-learning","weight":0.16,"targetScore":85},
+      {"skillId":"deep-learning","weight":0.12,"targetScore":75},
+      {"skillId":"llm-rag-agents","weight":0.2,"targetScore":85},
+      {"skillId":"mlops-deployment","weight":0.16,"targetScore":80},
+      {"skillId":"sql-databases","weight":0.08,"targetScore":70},
+      {"skillId":"cloud-fundamentals","weight":0.08,"targetScore":65},
+      {"skillId":"git-collaboration","weight":0.08,"targetScore":75}
+    ]
+  },
+  {
+    "id":"data-scientist",
+    "name":"Data Scientist",
+    "archetype":"Insight & Model Specialist",
+    "summary":"Uses statistics, analysis, and modeling to extract insights and build predictive solutions.",
+    "marketDemand":"High",
+    "salaryBandINR":"7-24 LPA",
+    "hiringRealityNote":"AI roles require RAG pipelines, evals, agents, vector DBs, deployment rather than basic prompt engineering.",
+    "requiredSkills":[
+      {"skillId":"python","weight":0.14,"targetScore":85},
+      {"skillId":"data-analysis","weight":0.16,"targetScore":85},
+      {"skillId":"statistics-experimentation","weight":0.18,"targetScore":85},
+      {"skillId":"machine-learning","weight":0.16,"targetScore":80},
+      {"skillId":"data-visualization","weight":0.12,"targetScore":80},
+      {"skillId":"sql-databases","weight":0.12,"targetScore":80},
+      {"skillId":"git-collaboration","weight":0.06,"targetScore":70},
+      {"skillId":"product-thinking","weight":0.06,"targetScore":65}
+    ]
+  },
+  {
+    "id":"fullstack-developer",
+    "name":"Full-Stack Developer",
+    "archetype":"End-to-End Product Engineer",
+    "summary":"Builds complete web products across frontend, backend, database, and deployment workflows.",
+    "marketDemand":"Very High",
+    "salaryBandINR":"6-22 LPA",
+    "hiringRealityNote":"AI roles require RAG pipelines, evals, agents, vector DBs, deployment rather than basic prompt engineering.",
+    "requiredSkills":[
+      {"skillId":"javascript-typescript","weight":0.16,"targetScore":85},
+      {"skillId":"react-nextjs","weight":0.18,"targetScore":85},
+      {"skillId":"nodejs-apis","weight":0.16,"targetScore":80},
+      {"skillId":"sql-databases","weight":0.12,"targetScore":75},
+      {"skillId":"git-collaboration","weight":0.1,"targetScore":80},
+      {"skillId":"system-design","weight":0.1,"targetScore":65},
+      {"skillId":"devops-cicd","weight":0.08,"targetScore":60},
+      {"skillId":"product-thinking","weight":0.1,"targetScore":70}
+    ]
+  },
+  {
+    "id":"backend-engineer",
+    "name":"Backend Engineer",
+    "archetype":"Systems & API Specialist",
+    "summary":"Designs reliable APIs, data models, and backend services that power scalable applications.",
+    "marketDemand":"High",
+    "salaryBandINR":"7-24 LPA",
+    "hiringRealityNote":"AI roles require RAG pipelines, evals, agents, vector DBs, deployment rather than basic prompt engineering.",
+    "requiredSkills":[
+      {"skillId":"nodejs-apis","weight":0.18,"targetScore":85},
+      {"skillId":"sql-databases","weight":0.16,"targetScore":85},
+      {"skillId":"data-structures-algorithms","weight":0.14,"targetScore":80},
+      {"skillId":"system-design","weight":0.16,"targetScore":75},
+      {"skillId":"git-collaboration","weight":0.08,"targetScore":75},
+      {"skillId":"docker-containers","weight":0.1,"targetScore":70},
+      {"skillId":"cloud-fundamentals","weight":0.1,"targetScore":65},
+      {"skillId":"cybersecurity-fundamentals","weight":0.08,"targetScore":65}
+    ]
+  },
+  {
+    "id":"frontend-engineer",
+    "name":"Frontend Engineer",
+    "archetype":"Interface Craftsperson",
+    "summary":"Creates fast, accessible, and polished user interfaces for web products.",
+    "marketDemand":"High",
+    "salaryBandINR":"6-20 LPA",
+    "hiringRealityNote":"AI roles require RAG pipelines, evals, agents, vector DBs, deployment rather than basic prompt engineering.",
+    "requiredSkills":[
+      {"skillId":"javascript-typescript","weight":0.2,"targetScore":85},
+      {"skillId":"react-nextjs","weight":0.24,"targetScore":90},
+      {"skillId":"uiux-design","weight":0.14,"targetScore":75},
+      {"skillId":"figma-prototyping","weight":0.1,"targetScore":70},
+      {"skillId":"git-collaboration","weight":0.08,"targetScore":75},
+      {"skillId":"data-visualization","weight":0.08,"targetScore":60},
+      {"skillId":"product-thinking","weight":0.08,"targetScore":65},
+      {"skillId":"cybersecurity-fundamentals","weight":0.08,"targetScore":55}
+    ]
+  },
+  {
+    "id":"uiux-designer",
+    "name":"UI/UX Designer",
+    "archetype":"Human-Centered Designer",
+    "summary":"Researches user needs and designs intuitive, visually coherent digital experiences.",
+    "marketDemand":"High",
+    "salaryBandINR":"5-18 LPA",
+    "hiringRealityNote":"AI roles require RAG pipelines, evals, agents, vector DBs, deployment rather than basic prompt engineering.",
+    "requiredSkills":[
+      {"skillId":"uiux-design","weight":0.28,"targetScore":90},
+      {"skillId":"figma-prototyping","weight":0.24,"targetScore":90},
+      {"skillId":"product-thinking","weight":0.18,"targetScore":80},
+      {"skillId":"data-visualization","weight":0.1,"targetScore":70},
+      {"skillId":"react-nextjs","weight":0.08,"targetScore":55},
+      {"skillId":"git-collaboration","weight":0.06,"targetScore":60},
+      {"skillId":"data-analysis","weight":0.06,"targetScore":55}
+    ]
+  },
+  {
+    "id":"ai-product-engineer",
+    "name":"AI Product Engineer",
+    "archetype":"Product-Minded AI Builder",
+    "summary":"Ships user-facing AI features by combining product sense, full-stack engineering, and applied LLM systems.",
+    "marketDemand":"Very High",
+    "salaryBandINR":"10-30 LPA",
+    "hiringRealityNote":"AI roles require RAG pipelines, evals, agents, vector DBs, deployment rather than basic prompt engineering.",
+    "requiredSkills":[
+      {"skillId":"llm-rag-agents","weight":0.2,"targetScore":85},
+      {"skillId":"python","weight":0.1,"targetScore":80},
+      {"skillId":"javascript-typescript","weight":0.1,"targetScore":80},
+      {"skillId":"react-nextjs","weight":0.12,"targetScore":75},
+      {"skillId":"nodejs-apis","weight":0.12,"targetScore":75},
+      {"skillId":"mlops-deployment","weight":0.12,"targetScore":75},
+      {"skillId":"product-thinking","weight":0.14,"targetScore":80},
+      {"skillId":"cloud-fundamentals","weight":0.1,"targetScore":65}
+    ]
+  },
+  {
+    "id":"cloud-devops-engineer",
+    "name":"Cloud/DevOps Engineer",
+    "archetype":"Reliability & Platform Engineer",
+    "summary":"Builds cloud infrastructure, CI/CD pipelines, and operational systems for reliable software delivery.",
+    "marketDemand":"High",
+    "salaryBandINR":"7-25 LPA",
+    "hiringRealityNote":"AI roles require RAG pipelines, evals, agents, vector DBs, deployment rather than basic prompt engineering.",
+    "requiredSkills":[
+      {"skillId":"cloud-fundamentals","weight":0.2,"targetScore":85},
+      {"skillId":"devops-cicd","weight":0.2,"targetScore":85},
+      {"skillId":"docker-containers","weight":0.16,"targetScore":85},
+      {"skillId":"cybersecurity-fundamentals","weight":0.12,"targetScore":75},
+      {"skillId":"system-design","weight":0.12,"targetScore":70},
+      {"skillId":"nodejs-apis","weight":0.08,"targetScore":60},
+      {"skillId":"git-collaboration","weight":0.12,"targetScore":80}
+    ]
+  },
+  {
+    "id":"data-engineer",
+    "name":"Data Engineer",
+    "archetype":"Data Platform Builder",
+    "summary":"Builds data pipelines, storage systems, and reliable data foundations for analytics and AI.",
+    "marketDemand":"High",
+    "salaryBandINR":"8-26 LPA",
+    "hiringRealityNote":"AI roles require RAG pipelines, evals, agents, vector DBs, deployment rather than basic prompt engineering.",
+    "requiredSkills":[
+      {"skillId":"python","weight":0.14,"targetScore":80},
+      {"skillId":"sql-databases","weight":0.22,"targetScore":90},
+      {"skillId":"data-analysis","weight":0.1,"targetScore":75},
+      {"skillId":"cloud-fundamentals","weight":0.14,"targetScore":75},
+      {"skillId":"docker-containers","weight":0.1,"targetScore":70},
+      {"skillId":"devops-cicd","weight":0.1,"targetScore":70},
+      {"skillId":"system-design","weight":0.12,"targetScore":70},
+      {"skillId":"git-collaboration","weight":0.08,"targetScore":75}
+    ]
+  },
+  {
+    "id":"cybersecurity-analyst",
+    "name":"Cybersecurity Analyst",
+    "archetype":"Defensive Security Specialist",
+    "summary":"Monitors, assesses, and improves security posture across applications, systems, and cloud environments.",
+    "marketDemand":"High",
+    "salaryBandINR":"6-20 LPA",
+    "hiringRealityNote":"AI roles require RAG pipelines, evals, agents, vector DBs, deployment rather than basic prompt engineering.",
+    "requiredSkills":[
+      {"skillId":"cybersecurity-fundamentals","weight":0.28,"targetScore":90},
+      {"skillId":"cloud-fundamentals","weight":0.14,"targetScore":75},
+      {"skillId":"system-design","weight":0.12,"targetScore":70},
+      {"skillId":"nodejs-apis","weight":0.1,"targetScore":65},
+      {"skillId":"sql-databases","weight":0.1,"targetScore":65},
+      {"skillId":"devops-cicd","weight":0.1,"targetScore":65},
+      {"skillId":"git-collaboration","weight":0.08,"targetScore":70},
+      {"skillId":"python","weight":0.08,"targetScore":65}
+    ]
+  },
+  {
+    "id":"mobile-developer",
+    "name":"Mobile Developer",
+    "archetype":"Mobile Product Builder",
+    "summary":"Builds performant mobile experiences with strong product UX, APIs, and release discipline.",
+    "marketDemand":"Medium-High",
+    "salaryBandINR":"6-20 LPA",
+    "hiringRealityNote":"AI roles require RAG pipelines, evals, agents, vector DBs, deployment rather than basic prompt engineering.",
+    "requiredSkills":[
+      {"skillId":"javascript-typescript","weight":0.18,"targetScore":80},
+      {"skillId":"react-nextjs","weight":0.14,"targetScore":70},
+      {"skillId":"nodejs-apis","weight":0.14,"targetScore":75},
+      {"skillId":"uiux-design","weight":0.14,"targetScore":75},
+      {"skillId":"figma-prototyping","weight":0.1,"targetScore":70},
+      {"skillId":"git-collaboration","weight":0.1,"targetScore":75},
+      {"skillId":"system-design","weight":0.1,"targetScore":60},
+      {"skillId":"product-thinking","weight":0.1,"targetScore":70}
+    ]
+  },
+  {
+    "id":"embedded-edge-ai",
+    "name":"Embedded/Edge AI Engineer",
+    "archetype":"Hardware-Aware AI Engineer",
+    "summary":"Deploys efficient AI and software on constrained edge devices and embedded systems.",
+    "marketDemand":"Growing",
+    "salaryBandINR":"7-22 LPA",
+    "hiringRealityNote":"AI roles require RAG pipelines, evals, agents, vector DBs, deployment rather than basic prompt engineering.",
+    "requiredSkills":[
+      {"skillId":"python","weight":0.16,"targetScore":80},
+      {"skillId":"machine-learning","weight":0.16,"targetScore":75},
+      {"skillId":"deep-learning","weight":0.14,"targetScore":70},
+      {"skillId":"mlops-deployment","weight":0.14,"targetScore":75},
+      {"skillId":"system-design","weight":0.12,"targetScore":70},
+      {"skillId":"cloud-fundamentals","weight":0.1,"targetScore":65},
+      {"skillId":"docker-containers","weight":0.1,"targetScore":65},
+      {"skillId":"git-collaboration","weight":0.08,"targetScore":70}
+    ]
+  },
+  {
+    "id":"tech-product-manager",
+    "name":"Tech Product Manager",
+    "archetype":"Technical Product Strategist",
+    "summary":"Defines product strategy, translates user needs into roadmaps, and works closely with engineering teams.",
+    "marketDemand":"High",
+    "salaryBandINR":"10-28 LPA",
+    "hiringRealityNote":"AI roles require RAG pipelines, evals, agents, vector DBs, deployment rather than basic prompt engineering.",
+    "requiredSkills":[
+      {"skillId":"product-thinking","weight":0.28,"targetScore":90},
+      {"skillId":"uiux-design","weight":0.14,"targetScore":75},
+      {"skillId":"data-analysis","weight":0.14,"targetScore":75},
+      {"skillId":"data-visualization","weight":0.1,"targetScore":70},
+      {"skillId":"system-design","weight":0.1,"targetScore":65},
+      {"skillId":"llm-rag-agents","weight":0.08,"targetScore":60},
+      {"skillId":"cloud-fundamentals","weight":0.08,"targetScore":55},
+      {"skillId":"git-collaboration","weight":0.08,"targetScore":65}
+    ]
+  },
+  {
+    "id":"indie-freelance-builder",
+    "name":"Indie/Freelance Builder",
+    "archetype":"Independent Product Builder",
+    "summary":"Builds, ships, and monetizes digital products or client work independently across design, dev, and delivery.",
+    "marketDemand":"Medium-High",
+    "salaryBandINR":"4-20 LPA equivalent",
+    "hiringRealityNote":"AI roles require RAG pipelines, evals, agents, vector DBs, deployment rather than basic prompt engineering.",
+    "requiredSkills":[
+      {"skillId":"product-thinking","weight":0.18,"targetScore":80},
+      {"skillId":"javascript-typescript","weight":0.14,"targetScore":75},
+      {"skillId":"react-nextjs","weight":0.14,"targetScore":75},
+      {"skillId":"nodejs-apis","weight":0.1,"targetScore":70},
+      {"skillId":"uiux-design","weight":0.12,"targetScore":75},
+      {"skillId":"figma-prototyping","weight":0.1,"targetScore":70},
+      {"skillId":"git-collaboration","weight":0.08,"targetScore":70},
+      {"skillId":"cloud-fundamentals","weight":0.06,"targetScore":55},
+      {"skillId":"data-analysis","weight":0.08,"targetScore":60}
+    ]
+  }
+]

@@ -1,0 +1,23 @@
+# Dependencies
+node_modules
+
+# Next.js build output
+.next
+out
+
+# Environment files (example is intentionally tracked)
+.env
+.env.*
+!.env.example
+
+# Local databases
+prisma/*.db*
+dev.db*
+
+# Test artifacts
+playwright-report
+test-results
+
+# TypeScript / Next.js generated files
+*.tsbuildinfo
+next-env.d.ts

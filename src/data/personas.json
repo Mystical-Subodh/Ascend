@@ -1,0 +1,59 @@
+[
+  {
+    "id":"aarav-ai",
+    "name":"Aarav",
+    "headline":"B.Tech CSE 2nd year exploring AI but unsure of direction",
+    "ageBand":"18-21",
+    "currentStage":"college-early",
+    "goalClarity":"low",
+    "primaryGoal":"Discover whether AI/ML is the right path and build a strong foundation",
+    "constraints":["Limited industry exposure","Unclear specialization","Needs structured roadmap"],
+    "interests":["AI/ML","Python","Hackathons"],
+    "backgroundNotes":[
+      "B.Tech CSE 2nd year student unsure about long-term goal",
+      "Grade 8: showed strong drawing ability",
+      "After 10th: learned C and typing skills"
+    ],
+    "recommendedTrackIds":["track-internship-to-ppo","track-job-now-upskill"],
+    "suggestedRoleIds":["ai-ml-engineer","ai-product-engineer","fullstack-developer"],
+    "topSkillIds":["python","machine-learning","llm-rag-agents","data-structures-algorithms"]
+  },
+  {
+    "id":"meera-design",
+    "name":"Meera",
+    "headline":"UI/UX-focused learner with freelance and multi-interest ambitions",
+    "ageBand":"20-25",
+    "currentStage":"early-career",
+    "goalClarity":"medium",
+    "primaryGoal":"Grow into a strong UI/UX designer while exploring freelance and product opportunities",
+    "constraints":["Balancing multiple interests","Needs portfolio focus","Needs client/product positioning"],
+    "interests":["UI/UX Design","Freelancing","Product thinking","Visual design"],
+    "backgroundNotes":[
+      "Strong interest in UI/UX and digital design",
+      "Wants to keep freelance/multi-interest options open",
+      "Needs a portfolio-driven roadmap"
+    ],
+    "recommendedTrackIds":["track-freelance-indie-studio","track-internship-to-ppo"],
+    "suggestedRoleIds":["uiux-designer","indie-freelance-builder","tech-product-manager"],
+    "topSkillIds":["uiux-design","figma-prototyping","product-thinking","react-nextjs"]
+  },
+  {
+    "id":"rohan-ece",
+    "name":"Rohan",
+    "headline":"Final-year ECE student pivoting to full-stack/AI with financial constraints",
+    "ageBand":"21-24",
+    "currentStage":"college-final",
+    "goalClarity":"medium",
+    "primaryGoal":"Transition from ECE to software/AI role while deciding between job and M.Tech",
+    "constraints":["Constrained finances","Needs fast employability","M.Tech vs job decision pressure"],
+    "interests":["Full-stack development","AI applications","Core engineering pivot"],
+    "backgroundNotes":[
+      "Final-year ECE student targeting full-stack/AI roles",
+      "Financial constraints require practical ROI-aware decisions",
+      "Considering GATE/M.Tech versus immediate job path"
+    ],
+    "recommendedTrackIds":["track-job-now-upskill","track-gate-mtech-funded"],
+    "suggestedRoleIds":["fullstack-developer","ai-product-engineer","backend-engineer"],
+    "topSkillIds":["javascript-typescript","react-nextjs","python","llm-rag-agents","sql-databases"]
+  }
+]

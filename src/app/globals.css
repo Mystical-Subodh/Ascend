@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #060913;
+  color: #e6edf7;
+}
+
+@layer components {
+  .hud-panel {
+    @apply rounded-xl border border-cyan/20 bg-surface/80 shadow-hud backdrop-blur;
+  }
+
+  .hud-label {
+    @apply font-mono text-xs uppercase tracking-[0.2em] text-cyan/80;
+  }
+}

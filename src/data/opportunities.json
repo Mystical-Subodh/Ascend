@@ -1,0 +1,118 @@
+{
+  "jobs":[
+    {
+      "id":"job-sample-jr-fullstack",
+      "title":"Junior Full-Stack Developer",
+      "company":"SampleTech Labs",
+      "location":"Bengaluru, India",
+      "type":"job",
+      "experienceLevel":"0-2 years",
+      "salaryBandINR":"6-10 LPA",
+      "requiredSkillIds":["javascript-typescript","react-nextjs","nodejs-apis","sql-databases","git-collaboration"],
+      "source":"sample",
+      "isSample":true,
+      "applyUrl":"https://example.com/jobs/junior-fullstack"
+    },
+    {
+      "id":"job-sample-ai-intern",
+      "title":"AI Engineering Intern",
+      "company":"SampleAI Studio",
+      "location":"Remote, India",
+      "type":"internship",
+      "experienceLevel":"Internship",
+      "salaryBandINR":"25k-45k INR/month",
+      "requiredSkillIds":["python","machine-learning","llm-rag-agents","mlops-deployment"],
+      "source":"sample",
+      "isSample":true,
+      "applyUrl":"https://example.com/jobs/ai-intern"
+    },
+    {
+      "id":"job-sample-data-analyst",
+      "title":"Data Analyst",
+      "company":"Sample Insights Co.",
+      "location":"Pune, India",
+      "type":"job",
+      "experienceLevel":"0-2 years",
+      "salaryBandINR":"5-9 LPA",
+      "requiredSkillIds":["sql-databases","data-analysis","data-visualization","statistics-experimentation"],
+      "source":"sample",
+      "isSample":true,
+      "applyUrl":"https://example.com/jobs/data-analyst"
+    },
+    {
+      "id":"job-sample-uiux-intern",
+      "title":"UI/UX Design Intern",
+      "company":"Sample Design Works",
+      "location":"Mumbai, India",
+      "type":"internship",
+      "experienceLevel":"Internship",
+      "salaryBandINR":"15k-30k INR/month",
+      "requiredSkillIds":["uiux-design","figma-prototyping","product-thinking"],
+      "source":"sample",
+      "isSample":true,
+      "applyUrl":"https://example.com/jobs/uiux-intern"
+    }
+  ],
+  "careerTracks":[
+    {
+      "id":"track-job-now-upskill",
+      "name":"Job Now + Upskill",
+      "type":"employment",
+      "summary":"Take an entry-level role now and build advanced skills in parallel for faster financial stability.",
+      "fitSignals":["Need immediate income","Prefer learning by doing","Can commit weekly upskilling time"],
+      "financialConsideration":"Low upfront cost; income starts early but growth depends on disciplined upskilling.",
+      "timeHorizon":"0-2 years",
+      "pros":["Immediate experience and income","Real-world context for learning","Lower financial risk"],
+      "cons":["Limited time for deep study","Role quality may vary","Risk of plateau without plan"],
+      "recommendedFor":["rohan-ece","aarav-ai"]
+    },
+    {
+      "id":"track-internship-to-ppo",
+      "name":"Internship to PPO",
+      "type":"employment",
+      "summary":"Use targeted internships to gain experience, prove fit, and convert to a pre-placement offer.",
+      "fitSignals":["Can prioritize experience over immediate salary","Have portfolio/projects in progress","Open to mentorship"],
+      "financialConsideration":"Moderate short-term income; strong conversion can yield good early-career ROI.",
+      "timeHorizon":"3-12 months",
+      "pros":["Faster industry entry","Clear conversion goal","Builds network and references"],
+      "cons":["PPO not guaranteed","Stipends may be low","Requires strong performance under ambiguity"],
+      "recommendedFor":["aarav-ai","meera-design"]
+    },
+    {
+      "id":"track-gate-mtech-funded",
+      "name":"GATE + M.Tech (Funded)",
+      "type":"higher-studies",
+      "summary":"Prepare for GATE and pursue a funded M.Tech for deeper specialization and stronger research/engineering credentials.",
+      "fitSignals":["Strong academic interest","Can commit to exam prep","Want specialization or pivot with depth"],
+      "financialConsideration":"Preparation cost moderate; funded programs reduce tuition burden and may provide stipend.",
+      "timeHorizon":"2-3 years",
+      "pros":["Deep technical foundation","Recognized credential","Can enable domain pivots"],
+      "cons":["Delayed full-time earnings","Exam and admission uncertainty","Opportunity cost vs industry roles"],
+      "recommendedFor":["rohan-ece"]
+    },
+    {
+      "id":"track-ms-abroad-scholarship",
+      "name":"MS Abroad with Scholarship",
+      "type":"higher-studies",
+      "summary":"Pursue a specialized MS abroad with scholarship/assistantship to access global roles and research ecosystems.",
+      "fitSignals":["Strong profile/projects","Can manage applications","Open to relocation and long-term ROI"],
+      "financialConsideration":"High variance; scholarships reduce cost but living/visa expenses and risk remain significant.",
+      "timeHorizon":"2-4 years",
+      "pros":["Global exposure and network","Access to specialized labs/roles","Potentially high long-term upside"],
+      "cons":["High upfront effort/cost","Visa and job-market uncertainty","Long payback period"],
+      "recommendedFor":["aarav-ai","rohan-ece"]
+    },
+    {
+      "id":"track-freelance-indie-studio",
+      "name":"Freelance / Indie Studio",
+      "type":"independent",
+      "summary":"Build a client or product-based independent career with a portfolio, niche positioning, and recurring delivery systems.",
+      "fitSignals":["Self-driven and adaptable","Can sell/build/ship independently","Have or can build a niche portfolio"],
+      "financialConsideration":"Variable income; low startup cost but requires runway and client acquisition discipline.",
+      "timeHorizon":"0-2 years",
+      "pros":["Autonomy and flexibility","Direct market feedback","Portfolio compounds quickly"],
+      "cons":["Income volatility","Need business/admin skills","Isolation and inconsistent pipeline"],
+      "recommendedFor":["meera-design","aarav-ai"]
+    }
+  ]
+}
