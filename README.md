@@ -1,8 +1,8 @@
-# [Google Drive Demo Video — WATCH THE 4-MINUTE WALKTHROUGH](https://drive.google.com/file/d/REPLACE_WITH_GOOGLE_DRIVE_FILE_ID/view?usp=sharing)
+# [Google Drive Demo Video — WATCH THE 4-MINUTE WALKTHROUGH](https://drive.google.com/file/d/1c3lg2Og-S62KzHW_AKXwLpX9JaBUnzwD/view?usp=sharing)
 
 # ASCEND — Adaptive Career Strategy & Execution HUD
 
-> Replace the link above with the shareable Google Drive video URL before submission. The recording script is in [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md).
+> The recording script is in [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md).
 
 ## 1. Overview and problem alignment
 
