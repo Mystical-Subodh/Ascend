@@ -5,6 +5,9 @@ node_modules
 .next
 out
 
+# Netlify local state
+.netlify
+
 # Environment files (example is intentionally tracked)
 .env
 .env.*
